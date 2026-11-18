@@ -105,7 +105,7 @@ function Header() {
             
 <li>
   <a
-    href={`${import.meta.env.BASE_URL}Chima%20David%20Eze%20-%20Junior%20Developer%20Resume.pdf`}
+    href={`${import.meta.env.BASE_URL}Chima%20David%20Eze%20-%20Junior%20Developer%20Resume.pdf`}git 
     target="_blank"
     rel="noopener noreferrer"
     onClick={closeMenu}
