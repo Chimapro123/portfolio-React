@@ -85,11 +85,11 @@ const handlePointerUp = () => {
     setLoading(true);
 
     try {
-      const response = await fetch(`${apiUrl.replace(/\/$/, "")}/api/chat`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message })
-      });
+     const response = await fetch(apiUrl, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ message })
+});
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || "Unable to get a response.");
       setMessages((current) => [...current, { role: "assistant", content: data.reply }]);
