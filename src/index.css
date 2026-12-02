@@ -115,6 +115,15 @@ button {
 .mobile-sidebar.open {
   right: 0;
 }
+/* Independent mobile sidebar scrolling */
+.mobile-sidebar {
+  max-height: 100vh;
+  max-height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
 
 
 /* Sidebar header */

@@ -1,33 +1,62 @@
-import { useState } from "react";
-import { FaFilePdf } from "react-icons/fa";
-import { FaBars,
-   FaTimes, FaHome, FaUser, FaCode, FaBriefcase,
- 
-  FaEnvelope, FaStarHalfAlt, } from "react-icons/fa";
+
+import { useState, useEffect } from "react";
+import {
+  FaFilePdf,
+  FaBars,
+  FaTimes,
+  FaHome,
+  FaUser,
+  FaCode,
+  FaBriefcase,
+  FaEnvelope,
+  FaStarHalfAlt,
+  FaMoneyBill
+} from "react-icons/fa";
 
 function Header() {
 
   const [menuOpen, setMenuOpen] = useState(false);
-
   const [showLogoMessage, setShowLogoMessage] = useState(false);
 
-  const closeMenu = () => { setMenuOpen(false); };
+  // Prevent background scrolling when menu is open
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
 
-  return ( <header className="header">
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
 
-    <a href="#home" className="logo" onClick={closeMenu} onMouseEnter={() => setShowLogoMessage(true)} onMouseLeave={() => setShowLogoMessage(false)} >
-{/* <span   className="logo-tech">→   </span> */}
-      <span className="logo-D">D</span> <span className="logo-tech">tech</span>
+  const closeMenu = () => {
+    setMenuOpen(false);
+  };
 
-      {showLogoMessage && ( <span className="logo-tooltip"> Hi,Do you like what you see?</span> )} </a>
+  return (
+    <header className="header">
 
-   
-  
+      <a
+        href="#home"
+        className="logo"
+        onClick={closeMenu}
+        onMouseEnter={() => setShowLogoMessage(true)}
+        onMouseLeave={() => setShowLogoMessage(false)}
+      >
+        <span className="logo-D">D</span>
+        <span className="logo-tech">tech</span>
+
+        {showLogoMessage && (
+          <span className="logo-tooltip">
+            Hi, Do you like what you see?
+          </span>
+        )}
+      </a>
+
       {/* Hamburger button */}
       <button
         className="menu-button"
         onClick={() => setMenuOpen(!menuOpen)}
-        aria-label="Open navigation menu"
+        aria-label="Toggle navigation menu"
+        aria-expanded={menuOpen}
       >
         {menuOpen ? <FaTimes /> : <FaBars />}
       </button>
@@ -41,7 +70,7 @@ function Header() {
       )}
 
       {/* Sliding sidebar */}
-      <aside className={`mobile-sidebar ${menuOpen ? 'open' : ''}`}>
+      <aside className={`mobile-sidebar ${menuOpen ? "open" : ""}`}>
 
         {/* Sidebar header */}
         <div className="sidebar-header">
@@ -88,9 +117,9 @@ function Header() {
               </a>
             </li>
 
-              <li>
+            <li>
               <a href="#reviews" onClick={closeMenu}>
-                <FaStarHalfAlt/>
+                <FaStarHalfAlt />
                 <span>Reviews</span>
               </a>
             </li>
@@ -102,22 +131,24 @@ function Header() {
               </a>
             </li>
 
-            
-<li>
-  <a
-    href={`${import.meta.env.BASE_URL}Chima%20David%20Eze%20-%20Junior%20Developer%20Resume.pdf`}git 
-    target="_blank"
-    rel="noopener noreferrer"
-    onClick={closeMenu}
-  >
-    <FaFilePdf />
-    <span>View Resume</span>
-  </a>
-</li>
+            <li>
+              <a
+                href={`${import.meta.env.BASE_URL}Chima%20David%20Eze%20-%20Junior%20Developer%20Resume.pdf`}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={closeMenu}
+              >
+                <FaFilePdf />
+                <span>View Resume</span>
+              </a>
+            </li>
 
-
-
-
+            <li>
+              <a href="#contact" onClick={closeMenu}>
+                <FaMoneyBill />
+                <span>PayMe</span>
+              </a>
+            </li>
 
           </ul>
         </nav>
@@ -125,7 +156,7 @@ function Header() {
       </aside>
 
     </header>
-  )
+  );
 }
 
-export default Header
+export default Header;

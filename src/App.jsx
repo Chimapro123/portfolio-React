@@ -10,6 +10,7 @@ import Projects from './Components/Projects';
 import Contacts from './Components/Contacts';
 import Cursor from './Components/Cursor';
 import Reviews from './Components/Reviews';
+import DEXAChat from './Components/DEXAChat';
 
 import './App.css';
 
@@ -113,6 +114,8 @@ export default function App() {
       <Reviews />
       <Contacts />
       <Footer />
+      {/* DEXA AI Chatbot */}
+<DEXAChat apiUrl={import.meta.env.VITE_DEXA_API_URL} />
       <Cursor />
     </div>
   );
