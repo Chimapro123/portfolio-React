@@ -458,8 +458,8 @@ background: var(--dexa-panel-bg) !important;
 
 @media (max-width: 480px) {
     .dexa-launcher {
-        width: 58px;
-        height: 58px;
+        width: 110px;
+        height: 110px;
     }
 
     .dexa-launcher.is-open {
