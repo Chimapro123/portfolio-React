@@ -39,8 +39,10 @@
 
 .dexa-launcher {
     position: fixed;
-    width: 120px;
-    height: 120px;
+    width: 140px;
+    height: 140px;
+    transition: transform 0.25s ease-out;
+        will-change: transform;
 
     left: 10rem;
     top: 10rem;
@@ -146,6 +148,7 @@ background: var(--dexa-panel-bg) !important;
     overflow: hidden;
 
     animation: dexa-appear 0.22s ease-out;
+        max-height: 80vh;
 }
 
 @keyframes dexa-appear {
@@ -222,6 +225,7 @@ background: var(--dexa-panel-bg) !important;
 .dexa-close {
     width: 34px;
     height: 34px;
+  
     border: none;
     border-radius: 9px;
 
@@ -304,10 +308,51 @@ background: var(--dexa-panel-bg) !important;
     border-bottom-right-radius: 5px;
 }
 
+
 .dexa-typing {
-    color: #858b9a;
-    font-style: italic;
-} 
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        padding: 10px 14px;
+        width: fit-content;
+    
+    }
+
+    .dexa-typing span {
+        width: 7px;
+        height: 7px;
+        background: #05e8d5;
+        border-radius: 50%;
+        animation: dexaWave 1.2s infinite ease-in-out;
+    }
+
+    .dexa-typing span:nth-child(1) {
+        animation-delay: 0s;
+    }
+
+    .dexa-typing span:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+
+    .dexa-typing span:nth-child(3) {
+        animation-delay: 0.4s;
+    }
+
+    @keyframes dexaWave {
+
+        0%,
+        60%,
+        100% {
+            transform: translateY(0);
+            opacity: 0.4;
+        }
+
+        30% {
+            transform: translateY(-7px);
+            opacity: 1;
+        }
+    }
+
 /* For links easy access */
 .dexa-link {
     color: #60a5fa;
@@ -334,6 +379,7 @@ background: var(--dexa-panel-bg) !important;
     font-size: 12px;
     line-height: 1.5;
 }
+
 
 /* =========================================
    MESSAGE INPUT

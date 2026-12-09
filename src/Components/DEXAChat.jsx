@@ -2,6 +2,22 @@ import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import "./DEXAChat.css";
 
+
+
+// DEXA visitor memory ID
+function getOrCreateVisitorId() {
+  const storageKey = "dexa_visitor_id";
+
+  let visitorId = localStorage.getItem(storageKey);
+
+  if (!visitorId) {
+    visitorId = crypto.randomUUID();
+    localStorage.setItem(storageKey, visitorId);
+  }
+
+  return visitorId;
+}
+
 const STARTER = {
   role: "assistant",
   content: "Hello! I'm DEXA AI by Dtech. How can I help you today?"
@@ -15,8 +31,33 @@ export default function DEXAChat({
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [visitorId] = useState(getOrCreateVisitorId);
   const endRef = useRef(null);
   const inputRef = useRef(null);
+  useEffect(() => {
+  if (!open) return;
+
+  const previousOverflow = document.body.style.overflow;
+
+  document.body.style.overflow = "hidden";
+
+  return () => {
+    document.body.style.overflow = previousOverflow;
+  };
+}, [open]);
+const handleMagneticMove = (e) => {
+  const button = e.currentTarget;
+  const rect = button.getBoundingClientRect();
+
+  const x = e.clientX - rect.left - rect.width / 2;
+  const y = e.clientY - rect.top - rect.height / 2;
+
+  button.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
+};
+
+const handleMagneticLeave = (e) => {
+  e.currentTarget.style.transform = "translate(0, 0)";
+};
 
   // Draggable chatbot positioning
 const [position, setPosition] = useState({
@@ -88,7 +129,10 @@ const handlePointerUp = () => {
      const response = await fetch(apiUrl, {
   method: "POST",
   headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({ message })
+body: JSON.stringify({
+  message,
+  visitorId
+})
 });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || "Unable to get a response.");
@@ -151,9 +195,13 @@ const handlePointerUp = () => {
   ))}
 
   {loading && (
-    <div className="dexa-message assistant dexa-typing">
-      DEXA is thinking…
-    </div>
+  <div className="dexa-message assistant">
+  <div className="dexa-typing">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</div>
   )}
 
   <div ref={endRef} />
@@ -190,6 +238,8 @@ const handlePointerUp = () => {
     cursor: dragging ? "grabbing" : "grab",
     touchAction: "none"
   }}
+  onMouseMove={handleMagneticMove}
+onMouseLeave={handleMagneticLeave}
   onPointerDown={handlePointerDown}
   onPointerMove={handlePointerMove}
   onPointerUp={handlePointerUp}
