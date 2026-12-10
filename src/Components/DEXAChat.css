@@ -19,6 +19,7 @@
     --dexa-border: var(--border-color, #e5e7eb);
     --dexa-input-bg: var(--surface-bg, #ffffff);
     --dexa-placeholder: #9299a9;
+    --dexa-accent: #000000;
 }
 
 /* Dark mode */
@@ -31,6 +32,8 @@
     --dexa-border: #303442;
     --dexa-input-bg: #202330;
     --dexa-placeholder: #9ca3b4;
+    
+    --dexa-accent: #ff7300;
 }
 
 /* =========================================
@@ -321,7 +324,7 @@ background: var(--dexa-panel-bg) !important;
     .dexa-typing span {
         width: 7px;
         height: 7px;
-        background: #05e8d5;
+    background: var(--dexa-accent);
         border-radius: 50%;
         animation: dexaWave 1.2s infinite ease-in-out;
     }

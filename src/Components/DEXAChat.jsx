@@ -126,13 +126,17 @@ const handlePointerUp = () => {
     setLoading(true);
 
     try {
-     const response = await fetch(apiUrl, {
+const baseUrl = apiUrl.replace(/\/+$/, "");
+
+const response = await fetch(`${baseUrl}/api/chat`, {
   method: "POST",
-  headers: { "Content-Type": "application/json" },
-body: JSON.stringify({
-  message,
-  visitorId
-})
+  headers: {
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    message,
+    visitorId
+  })
 });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || "Unable to get a response.");
